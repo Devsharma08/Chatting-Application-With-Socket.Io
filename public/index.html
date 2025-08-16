@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="index.css">
+  <title>Group Chat</title>
+</head>
+<body>
+  <div class="main">
+    <h1>Global Chat App</h1>
+
+    <div class="container">
+      <!-- Header -->
+      <div class="heading">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" value="anonymous" placeholder="Enter Name" class="username">
+      </div>
+
+      <!-- Chat Body -->
+<!-- Chat Body -->
+<div class="body" id="chatBody">
+  <!-- Example messages -->
+  <div class="response-msg left">
+    <p class="msg-text leftmsg">Type your messgae here</p>
+    <div class="nandt">
+      <span class="name">User</span>
+      <span class="time">Time</span>
+    </div>
+  </div>
+
+  <div class="response-msg right">
+    <p class="msg-text rightmsg">Type your message here</p>
+    <div class="nandt">
+      <span class="name">User</span>
+      <span class="time">Time</span>
+    </div>
+  </div>
+
+  <!-- Typing feedback area -->
+  <p id="typingIndicator" class="response-msg typer"></p>
+</div>
+
+
+      <!-- Footer -->
+      <form class="footer" onsubmit="sendMessage(event)">
+        <input type="text" class="msg" placeholder="Type your message...">
+        <button class="btn" onkeypress.enter="sendMessage()" type="submit">
+          <strong>Send</strong>
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+    <h2 class="totalclient">Total client <span id="clientNumbers">number</span></h2>
+  </div>
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js" defer></script>
+<script src="./index.js" defer></script>
+
+</body>
+</html>
